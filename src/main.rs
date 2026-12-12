@@ -21,7 +21,11 @@ fn main() -> iced::Result {
                 include_bytes!("../assets/processor-icon.png"),
                 None,
             )
-            .ok(),
+                .ok(),
+            platform_specific: window::settings::PlatformSpecific {
+                application_id: "msi-hardware-controller".to_string(),
+                ..Default::default()
+            },
             ..Default::default()
         })
         .run()
