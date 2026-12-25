@@ -1,5 +1,8 @@
+mod widgets;
+
 use iced::widget::{column, row};
 use iced::{Element, Length, window};
+use widgets::ui_card;
 
 #[derive(Default)]
 struct State {}
@@ -7,10 +10,10 @@ struct State {}
 #[derive(Debug, Clone)]
 enum Message {}
 
-fn update(state: &mut State, message: Message) {}
+fn update(_state: &mut State, _message: Message) {}
 
 fn view(_state: &State) -> Element<'_, Message> {
-    let left_column = column![]
+    let left_column = column![ui_card("Temperatures")]
         .width(Length::Fill)
         .spacing(10);
 
