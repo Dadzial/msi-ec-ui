@@ -1,8 +1,9 @@
-mod widgets;
+mod ui_widgets;
+mod ec_control;
 
 use iced::widget::{column, row};
 use iced::{Element, Length, window};
-use widgets::ui_card;
+use ui_widgets::ui_card;
 
 #[derive(Default)]
 struct State {}
