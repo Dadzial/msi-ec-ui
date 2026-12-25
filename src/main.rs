@@ -4,14 +4,22 @@ mod ec_control;
 use iced::widget::{column, row};
 use iced::{Element, Length, window};
 use ui_widgets::ui_card;
+use ec_control::HardwareTemperatures;
 
 #[derive(Default)]
-struct State {}
+struct State {
+    temps: Option<HardwareTemperatures>,
+    error: Option<String>
+}
 
 #[derive(Debug, Clone)]
-enum Message {}
+enum Message {
+    Refresh
+}
 
-fn update(_state: &mut State, _message: Message) {}
+fn update(_state: &mut State, _message: Message) {
+
+}
 
 fn view(_state: &State) -> Element<'_, Message> {
     let left_column = column![ui_card("Temperatures")]
