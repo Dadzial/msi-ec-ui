@@ -1,5 +1,5 @@
-use iced::widget::{column, text};
-use iced::{Element, window};
+use iced::widget::{column, row};
+use iced::{Element, Length, window};
 
 #[derive(Default)]
 struct State {}
@@ -9,8 +9,20 @@ enum Message {}
 
 fn update(state: &mut State, message: Message) {}
 
-fn view(state: &State) -> Element<'_, Message> {
-    column![].padding(10).spacing(10).into()
+fn view(_state: &State) -> Element<'_, Message> {
+    let left_column = column![]
+        .width(Length::Fill)
+        .spacing(10);
+
+    let right_column = column![]
+        .width(Length::Fill)
+        .spacing(10);
+
+    row![left_column, right_column]
+        .spacing(10)
+        .padding(10)
+        .width(Length::Fill)
+        .into()
 }
 
 fn main() -> iced::Result {
